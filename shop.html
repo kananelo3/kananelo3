@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | CuteShop 🎀</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link 
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" 
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <header>
+        <nav>
+
+            <div class="logo">
+                Cute<span>Shop</span> 🎀
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+
+                <li>
+                    <a href="shop.html" class="active">
+                        Shop
+                    </a>
+                </li>
+
+                <li><a href="about.html">About</a></li>
+
+                <li><a href="contact.html">Contact</a></li>
+
+                <li>
+                    <a href="cart.html" class="cart-icon">
+                        🛍️ <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div 
+        style="
+            background: linear-gradient(135deg, #ff9bcb 0%, #ff69b4 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        "
+    >
+
+        <h1>🌸 Our Cute Collection 🌸</h1>
+
+        <p>
+            Find the perfect cute item for yourself or a loved one!
+        </p>
+
+    </div>
+
+    <!-- SHOP CONTAINER -->
+    <div class="container">
+
+        <!-- FILTERS -->
+        <div 
+            style="
+                display: flex;
+                gap: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin: 30px 0;
+            "
+        >
+
+            <button 
+                class="filter-btn"
+                data-filter="all"
+                style="
+                    background: white;
+                    border: 2px solid #ffc0e0;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    cursor: pointer;
+                    font-weight: 500;
+                "
+            >
+                All
+            </button>
+
+            <button 
+                class="filter-btn"
+                data-filter="Plush Toys"
+                style="
+                    background: white;
+                    border: 2px solid #ffc0e0;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    cursor: pointer;
+                "
+            >
+                🧸 Plush Toys
+            </button>
+
+            <button 
+                class="filter-btn"
+                data-filter="Accessories"
+                style="
+                    background: white;
+                    border: 2px solid #ffc0e0;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    cursor: pointer;
+                "
+            >
+                🎀 Accessories
+            </button>
+
+            <button 
+                class="filter-btn"
+                data-filter="Stationery"
+                style="
+                    background: white;
+                    border: 2px solid #ffc0e0;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    cursor: pointer;
+                "
+            >
+                📝 Stationery
+            </button>
+
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="products-grid" id="allProducts"></div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h4>Cute Shop 🎀</h4>
+
+                <p>
+                    Your destination for adorable things in Lesotho.
+                </p>
+            </div>
+
+            <div class="footer-section">
+
+                <h4>Quick Links</h4>
+
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html">Cart</a>
+
+            </div>
+
+            <div class="footer-section">
+
+                <h4>Contact</h4>
+
+                <p>📍 Maseru Mall, Lesotho</p>
+                <p>📞 +266 5678 8901</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2025 CuteShop | Lesotho 🇱🇸 | Prices in M (Loti)
+            </p>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+
+        // Product images mapped to matching products
+        const productImages = {
+            "Plush Bunny": "https://images.pexels.com/photos/459976/pexels-photo-459976.jpeg?auto=compress&cs=tinysrgb&w=400",
+
+            "Rainbow Mug": "https://images.pexels.com/photos/585750/pexels-photo-585750.jpeg?auto=compress&cs=tinysrgb&w=400",
+
+            "Sticker Pack": "https://images.pexels.com/photos/5697256/pexels-photo-5697256.jpeg?auto=compress&cs=tinysrgb&w=400",
+
+            "Glitter Keychain": "https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=400",
+
+            "Pink Hoodie": "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=400",
+
+            "Heart Mirror": "https://images.pexels.com/photos/2693644/pexels-photo-2693644.jpeg?auto=compress&cs=tinysrgb&w=400",
+
+            "Cat Ear Headband": "https://images.pexels.com/photos/977590/pexels-photo-977590.jpeg?auto=compress&cs=tinysrgb&w=400",
+
+            "Pastel Nail Stickers": "https://images.pexels.com/photos/704815/pexels-photo-704815.jpeg?auto=compress&cs=tinysrgb&w=400"
+        };
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+
+            btn.addEventListener('click', async function() {
+
+                // Reset button styles
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.style.background = 'white';
+                    b.style.color = 'black';
+                });
+
+                // Active button
+                this.style.background = '#ff69b4';
+                this.style.color = 'white';
+
+                const filter = this.dataset.filter;
+
+                const products = await loadProducts();
+
+                // Add matching images
+                products.forEach(product => {
+                    if (productImages[product.name]) {
+                        product.image = productImages[product.name];
+                    }
+                });
+
+                const filtered = filter === 'all'
+                    ? products
+                    : products.filter(p => p.category === filter);
+
+                const container = document.getElementById('allProducts');
+
+                if (filtered.length === 0) {
+
+                    container.innerHTML = `
+                        <p style="text-align:center; padding:40px;">
+                            No products in this category yet 🎀
+                        </p>
+                    `;
+
+                    return;
+                }
+
+                container.innerHTML = filtered.map(product => `
+
+                    <div class="product-card">
+
+                        <div class="product-image-container">
+
+                            <img 
+                                src="${product.image}"
+                                class="product-image"
+                                alt="${product.name}"
+                                loading="lazy"
+                                onerror="this.src='https://placehold.co/400x300/pink/white?text=Cute+Shop'"
+                            >
+
+                            <span class="product-badge">
+                                ✨ Cute!
+                            </span>
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <div class="product-category">
+                                ${product.category}
+                            </div>
+
+                            <h3 class="product-title">
+                                ${product.name}
+                            </h3>
+
+                            <div class="product-rating">
+                                ⭐ ${product.rating}
+                            </div>
+
+                            <div class="product-price">
+                                M ${product.price}
+                            </div>
+
+                            <button 
+                                class="btn-add"
+                                onclick="addToCart(${product.id})"
+                            >
+                                Add to Cart 🛍️
+                            </button>
+
+                            <a 
+                                href="product.html?id=${product.id}"
+                                class="btn-view"
+                                style="
+                                    display:inline-block;
+                                    margin-top:10px;
+                                    text-align:center;
+                                    width:100%;
+                                    padding:10px;
+                                    background:transparent;
+                                    border:1px solid var(--primary);
+                                    border-radius:50px;
+                                    text-decoration:none;
+                                    color:var(--primary);
+                                "
+                            >
+                                View Details →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                `).join('');
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | CuteShop 🎀</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Cute<span>Shop</span> 🎀</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-icon">🛍️ <span class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="section-title">Your Cute Cart 🛍️</h1>
+        <table class="cart-table" style="width:100%; background:white; border-radius:25px; overflow:hidden;">
+            <thead>
+                <tr style="background:var(--primary); color:white;">
+                    <th style="padding:15px; text-align:left;">Product</th>
+                    <th style="padding:15px; text-align:left;">Price (M)</th>
+                    <th style="padding:15px; text-align:left;">Quantity</th>
+                    <th style="padding:15px; text-align:left;">Total (M)</th>
+                    <th style="padding:15px; text-align:left;"></th>
+                </tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+        </table>
+        <div id="cartTotal"></div>
+        <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center;">
+            <a href="shop.html" class="btn btn-outline">← Continue Shopping</a>
+            <a href="checkout.html" class="btn">Checkout → 💕</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h4>Cute Shop 🎀</h4><p>Your destination for adorable things in Lesotho.</p></div>
+            <div class="footer-section"><h4>Quick Links</h4><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+            <div class="footer-section"><h4>Contact</h4><p>📍 Maseru Mall, Lesotho</p><p>📞 +266 5678 8901</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 CuteShop | Lesotho 🇱🇸 | Prices in M (Loti)</p></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

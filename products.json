@@ -1,0 +1,107 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Oversized Beige Hoodie",
+      "price": 25,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=400&auto=format&fit=crop",
+      "category": "Clothing",
+      "description": "Trendy oversized beige hoodie with soft premium fabric. Perfect for everyday wear.",
+      "stock": 45,
+      "rating": 4.9,
+      "reviews": 128
+    },
+
+    {
+      "id": 2,
+      "name": "Cute Pink Crop Top",
+      "price": 18,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=400&auto=format&fit=crop",
+      "category": "Clothing",
+      "description": "Stylish pink crop top with cute aesthetic vibes. Lightweight and comfortable.",
+      "stock": 60,
+      "rating": 4.7,
+      "reviews": 94
+    },
+
+    {
+      "id": 3,
+      "name": "Baggy Streetwear Jeans",
+      "price": 30,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=400&auto=format&fit=crop",
+      "category": "Clothing",
+      "description": "Relaxed fit baggy jeans with modern streetwear style.",
+      "stock": 200,
+      "rating": 4.8,
+      "reviews": 256
+    },
+
+    {
+      "id": 4,
+      "name": "Elegant Silver Bracelet",
+      "price": 12,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=400&auto=format&fit=crop",
+      "category": "Accessories",
+      "description": "Beautiful silver bracelet designed for a classy modern look.",
+      "stock": 85,
+      "rating": 4.6,
+      "reviews": 67
+    },
+
+    {
+      "id": 5,
+      "name": "Pastel Pink Hoodie",
+      "price": 35,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=400&auto=format&fit=crop",
+      "category": "Clothing",
+      "description": "Cozy pastel pink hoodie perfect for cold weather and cute outfits.",
+      "stock": 30,
+      "rating": 4.8,
+      "reviews": 89
+    },
+
+    {
+      "id": 6,
+      "name": "Luxury Makeup Mirror",
+      "price": 15,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
+      "category": "Beauty",
+      "description": "Portable makeup mirror with elegant design and clear reflection.",
+      "stock": 55,
+      "rating": 4.7,
+      "reviews": 43
+    },
+
+    {
+      "id": 7,
+      "name": "Cute Cat Ear Headset",
+      "price": 20,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400&auto=format&fit=crop",
+      "category": "Accessories",
+      "description": "RGB cat ear gaming headset with soft ear cushions and cute design.",
+      "stock": 120,
+      "rating": 4.5,
+      "reviews": 112
+    },
+
+    {
+      "id": 8,
+      "name": "Pink Nail Art Set",
+      "price": 10,
+      "currency": "M",
+      "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=400&auto=format&fit=crop",
+      "category": "Beauty",
+      "description": "Complete pink nail art kit with stickers and accessories.",
+      "stock": 150,
+      "rating": 4.9,
+      "reviews": 78
+    }
+  ]
+}

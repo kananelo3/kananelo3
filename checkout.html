@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | CuteShop 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-page {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .checkout-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .checkout-header p {
+            color: var(--gray);
+        }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .checkout-form-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        .checkout-form-card h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        .form-group label .required {
+            color: var(--accent);
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ffe0f0;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,105,180,0.1);
+        }
+        .payment-methods {
+            background: #fff0f7;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .payment-option:hover {
+            background: var(--white);
+        }
+        .payment-option input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .payment-option label {
+            cursor: pointer;
+            flex: 1;
+            font-weight: 500;
+        }
+        .btn-place-order {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+        .btn-place-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,105,180,0.4);
+        }
+        .order-summary {
+            background: linear-gradient(135deg, #fff0f7 0%, #ffe4f3 100%);
+            border-radius: 30px;
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        .order-summary h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ffd0e8;
+        }
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cart-item-img {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .cart-item-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+        .cart-item-details p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ffd0e8;
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            border-top: 2px solid var(--primary);
+            margin-top: 10px;
+        }
+        .shipping-note {
+            background: #d4f5d4;
+            border-radius: 15px;
+            padding: 12px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .shipping-note i {
+            margin-right: 5px;
+        }
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .checkout-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Cute<span>Shop</span> 🎀</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-icon">🛍️ <span class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+        <div class="checkout-header">
+            <h1>💖 Checkout</h1>
+            <p>Complete your purchase and get ready for some cuteness!</p>
+        </div>
+
+        <div class="checkout-grid">
+            <!-- Checkout Form -->
+            <div class="checkout-form-card">
+                <h2>📝 Your Information</h2>
+                <form id="checkoutForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" required placeholder="Your beautiful name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" id="email" required placeholder="email@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone <span class="required">*</span></label>
+                            <input type="tel" id="phone" required placeholder="+266 XXXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" value="Lesotho" readonly style="background: #f5f5f5;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Address <span class="required">*</span></label>
+                        <input type="text" id="address" required placeholder="Street, City, Lesotho">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Delivery Notes (Optional)</label>
+                        <input type="text" placeholder="Special instructions for delivery">
+                    </div>
+                    
+                    <h2 style="margin-top: 30px;">💳 Payment Method</h2>
+                    <div class="payment-methods">
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="cod" value="cod" checked>
+                            <label for="cod">💵 Cash on Delivery (M)</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="paypal" value="paypal">
+                            <label for="paypal">💰 PayPal / Credit Card</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="mpesa" value="mpesa">
+                            <label for="mpesa">📱 M-Pesa / EcoCash</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-place-order">Place Order 💕</button>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2>🛍️ Order Summary</h2>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">M 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free 🎀</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="total">M 0</span>
+                </div>
+                <div class="shipping-note">
+                    <i>🚚</i> Free shipping to Maseru area
+                </div>
+                <div class="shipping-note" style="background: #ffe0f0; margin-top: 10px;">
+                    <i>⏰</i> Delivery: 2-3 business days
+                </div>
+                <div class="shipping-note" style="background: #d4e0ff; margin-top: 10px;">
+                    <i>💕</i> 30-day return policy on all items
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Cute Shop 🎀</h4>
+                <p>Your destination for adorable things in Lesotho.</p>
+                <p>Currency: <strong>M (Lesotho Loti)</strong></p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html">Cart</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📍 Maseru Mall, Lesotho</p>
+                <p>📞 +266 5678 8901</p>
+                <p>✉️ hello@cuteshop.co.ls</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CuteShop | Spreading cuteness across Lesotho 🇱🇸 | All prices in M (Loti)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample cart data (in real use, this would come from localStorage)
+        let cartItems = [
+            { id: 3, name: "Sticker Pack", price: 5, quantity: 1, image: "📝" },
+            { id: 2, name: "Rainbow Mug", price: 10, quantity: 1, image: "☕" },
+            { id: 1, name: "Plush Bunny", price: 12, quantity: 1, image: "🐰" },
+            { id: 4, name: "Glitter Keychain", price: 7, quantity: 1, image: "🔑" }
+        ];
+        
+        function loadCartItems() {
+            const container = document.getElementById('cartItems');
+            let subtotal = 0;
+            
+            container.innerHTML = cartItems.map(item => {
+                subtotal += item.price * item.quantity;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-img">${item.image}</div>
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <p>Qty: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="cart-item-price">M ${item.price * item.quantity}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('subtotal').innerText = `M ${subtotal}`;
+            document.getElementById('total').innerText = `M ${subtotal}`;
+        }
+        
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value;
+            alert(`🌸 Thank you ${name}! 🌸\n\nYour order has been placed successfully!\nPayment: ${document.querySelector('input[name="payment"]:checked').parentElement.querySelector('label').innerText}\nDelivery: 2-3 days in Lesotho\n\nStay cute! 💕`);
+            // Clear cart and redirect
+            localStorage.removeItem('cuteshop_cart');
+            window.location.href = 'index.html';
+        });
+        
+        loadCartItems();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
